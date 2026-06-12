@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>West Carteret Dental – Family Dentistry</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1a6fd4;
+  --blue2:#1558b0;
+  --blue3:#0d3d7a;
+  --teal:#17b8a6;
+  --light:#f4f8ff;
+  --light2:#e8f0fe;
+  --white:#ffffff;
+  --dark:#0d1b2e;
+  --dark2:#1a2d45;
+  --text:#2d3e50;
+  --muted:#6b7a8d;
+  --border:#dce8f8;
+  --border2:#c5d8f0;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+
+/* PAGE SYSTEM */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:72px;
+  box-shadow:0 2px 20px rgba(26,111,212,.08);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-icon{
+  width:46px;height:46px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.logo-text .lt1{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+.logo-text .lt2{font-family:'Poppins',sans-serif;font-size:18px;font-weight:800;color:var(--blue);line-height:1;letter-spacing:.5px;}
+.logo-text .lt3{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text);text-decoration:none;cursor:pointer;position:relative;padding-bottom:4px;transition:color .2s;}
+.nav-links a.active{color:var(--blue);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);border-radius:2px;}
+.nav-links a:hover{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cta{background:var(--blue);color:#fff;padding:11px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;display:flex;align-items:center;gap:8px;transition:background .2s;}
+.nav-cta:hover{background:var(--blue2);}
+.nav-call{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .2s;}
+.nav-call:hover{background:var(--blue);color:#fff;}
+
+/* SHARED */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.section-title{font-family:'Poppins',sans-serif;font-size:clamp(24px,3vw,38px);font-weight:800;color:var(--dark);line-height:1.2;}
+.btn-blue{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 28px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:background .2s;text-decoration:none;}
+.btn-blue:hover{background:var(--blue2);}
+.btn-outline-blue{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--blue);color:var(--blue);padding:11px 26px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;transition:all .2s;text-decoration:none;}
+.btn-outline-blue:hover{background:var(--blue);color:#fff;}
+.btn-outline-light{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.5);color:#fff;padding:11px 24px;border-radius:8px;font-size:13.5px;font-weight:500;cursor:pointer;background:transparent;transition:all .2s;}
+.btn-outline-light:hover{background:rgba(255,255,255,.15);}
+
+/* SERVICE CARD */
+.scard{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:transform .25s,box-shadow .25s;}
+.scard:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(26,111,212,.12);}
+.scard-img{aspect-ratio:4/3;overflow:hidden;position:relative;}
+.scard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.scard:hover .scard-img img{transform:scale(1.06);}
+.scard-icon{position:absolute;bottom:-18px;left:18px;width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid #fff;box-shadow:0 4px 16px rgba(26,111,212,.25);}
+.scard-body{padding:28px 18px 18px;}
+.scard-body h3{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.scard-body p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+/* PAGE HERO */
+.page-hero{padding-top:72px;background:var(--dark);min-height:240px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.18;}
+.page-hero-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,46,.97) 45%,rgba(13,27,46,.6));}
+.page-hero-content{position:relative;z-index:2;padding:60px 6%;}
+.page-hero-content h1{font-family:'Poppins',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;color:#fff;line-height:1.1;}
+.page-hero-content p{color:#a0b4cc;font-size:15px;margin-top:10px;}
+.page-hero-content .eyebrow{color:var(--teal);}
+
+/* FOOTER */
+footer{background:var(--dark2);padding:56px 6% 22px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07);}
+.fbrand-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.fbrand-icon{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-size:18px;}
+.fbrand-text .fb1{font-family:'Poppins',sans-serif;font-size:10px;color:#6a8aaa;letter-spacing:1.5px;}
+.fbrand-text .fb2{font-family:'Poppins',sans-serif;font-size:15px;font-weight:800;color:#fff;}
+.fbrand-text .fb3{font-size:9px;color:#6a8aaa;letter-spacing:1px;}
+.fbrand p{font-size:13px;color:#6a8aaa;line-height:1.8;margin-bottom:18px;}
+.fsoc-row{display:flex;gap:10px;}
+.fsoc{width:34px;height:34px;border:1px solid #2a3a4a;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#6a8aaa;font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none;}
+.fsoc:hover{border-color:var(--blue);color:var(--blue);}
+.fcol h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:18px;}
+.fcol ul{list-style:none;}
+.fcol ul li{margin-bottom:10px;}
+.fcol ul li a{color:#6a8aaa;text-decoration:none;font-size:13px;transition:color .2s;cursor:pointer;}
+.fcol ul li a:hover{color:var(--teal);}
+.fci{display:flex;gap:10px;margin-bottom:14px;}
+.fci-icon{color:var(--teal);font-size:15px;margin-top:1px;min-width:18px;}
+.fci p{font-size:13px;color:#6a8aaa;line-height:1.6;}
+.footer-bottom{padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:#3a4a5a;}
+
+/* ══════════════════════════════
+   HOME PAGE
+══════════════════════════════ */
+
+/* HERO */
+.hero{position:relative;padding-top:72px;min-height:calc(100vh - 72px);background:var(--light);display:flex;align-items:center;overflow:hidden;}
+.hero-bg-img{position:absolute;right:0;top:0;bottom:0;width:52%;z-index:0;}
+.hero-bg-img img{width:100%;height:100%;object-fit:cover;}
+.hero-bg-img::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--light) 8%,transparent 50%);z-index:1;}
+.hero-content{position:relative;z-index:2;padding:60px 6%;max-width:600px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--light2);border:1px solid var(--border2);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:20px;letter-spacing:.5px;}
+.hero-h1{font-family:'Poppins',sans-serif;font-size:clamp(38px,5.5vw,72px);font-weight:900;line-height:1.05;color:var(--dark);margin-bottom:10px;}
+.hero-h1 span{color:var(--blue);}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:32px;max-width:420px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+/* 4 feature pills */
+.hero-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.hfeat{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 10px;text-align:center;transition:box-shadow .2s;}
+.hfeat:hover{box-shadow:0 4px 20px rgba(26,111,212,.1);}
+.hfeat-icon{font-size:24px;}
+.hfeat-label{font-size:11.5px;font-weight:600;color:var(--dark);line-height:1.3;}
+/* contact card */
+.hero-contact-card{
+  position:absolute;bottom:40px;right:5%;z-index:3;
+  background:#fff;border-radius:16px;padding:20px 24px;
+  box-shadow:0 8px 40px rgba(26,111,212,.18);
+  border:1px solid var(--border);
+  min-width:260px;
+}
+.hcc-row{display:flex;align-items:center;gap:12px;padding:8px 0;}
+.hcc-row+.hcc-row{border-top:1px solid var(--border);}
+.hcc-icon{width:38px;height:38px;min-width:38px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.hcc-text span{display:block;font-size:11px;color:var(--muted);}
+.hcc-text strong{font-size:14px;font-weight:700;color:var(--dark);}
+
+/* SERVICES SECTION */
+.services-sec{background:var(--white);padding:80px 6%;}
+.services-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;}
+.services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;}
+
+/* ABOUT SECTION */
+.about-sec{background:var(--light);padding:80px 6%;}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:28px;align-items:center;}
+.about-left{border-radius:18px;overflow:hidden;aspect-ratio:3/4;}
+.about-left img{width:100%;height:100%;object-fit:cover;}
+.about-mid h2{font-family:'Poppins',sans-serif;font-size:clamp(22px,2.5vw,34px);font-weight:800;color:var(--dark);line-height:1.2;margin-bottom:6px;}
+.about-line{width:48px;height:3px;background:var(--blue);border-radius:2px;margin:14px 0 20px;}
+.about-mid p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+.about-stats{display:flex;gap:24px;}
+.astat{text-align:center;}
+.astat h3{font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;color:var(--blue);}
+.astat p{font-size:12px;color:var(--muted);font-weight:500;margin-top:3px;}
+.about-right{background:linear-gradient(135deg,var(--blue),var(--blue3));border-radius:18px;padding:32px 28px;}
+.about-right h3{font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:20px;text-align:center;}
+.why-item{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.why-check{width:22px;height:22px;min-width:22px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;}
+.why-item p{font-size:13.5px;color:rgba(255,255,255,.9);font-weight:500;}
+
+/* APPOINTMENT SECTION */
+.appt-sec{padding:80px 6%;background:var(--white);}
+.appt-grid{display:grid;grid-template-columns:1fr 1.5fr 0.8fr;gap:0;background:var(--light);border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+.appt-left{padding:48px 36px;background:linear-gradient(160deg,#0d2144,#1a4a8a);}
+.appt-left .eyebrow{color:var(--teal);}
+.appt-left h2{font-family:'Poppins',sans-serif;font-size:clamp(22px,2.5vw,32px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+.appt-left h2 em{font-style:normal;color:var(--teal);}
+.appt-left p{font-size:14px;color:#99b4cc;line-height:1.7;margin-bottom:28px;}
+.appt-fam-img{width:100%;border-radius:12px;overflow:hidden;aspect-ratio:4/3;}
+.appt-fam-img img{width:100%;height:100%;object-fit:cover;}
+.appt-mid{padding:40px 36px;}
+.appt-mid h3{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--dark);margin-bottom:24px;}
+.appt-form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.appt-form-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg input,.fg select{
+  padding:12px 14px;border:1.5px solid var(--border2);border-radius:8px;
+  font-size:13.5px;font-family:'Inter',sans-serif;background:#fff;
+  color:var(--text);outline:none;transition:border .2s;
+}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+.fg input::placeholder{color:#a0b0c0;}
+.appt-right{padding:32px 24px;background:var(--light);display:flex;align-items:center;justify-content:center;}
+.appt-tooth{text-align:center;}
+.appt-tooth img{width:100%;max-width:160px;filter:drop-shadow(0 8px 24px rgba(26,111,212,.2));}
+
+/* ══════════════════════════════
+   SERVICES PAGE
+══════════════════════════════ */
+.services-page{background:var(--light);padding:64px 6% 80px;}
+.services-full-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;}
+.sfcard{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:transform .25s,box-shadow .25s;}
+.sfcard:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(26,111,212,.12);}
+.sfcard-img{aspect-ratio:16/9;overflow:hidden;position:relative;}
+.sfcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.sfcard:hover .sfcard-img img{transform:scale(1.05);}
+.sfcard-icon-wrap{position:absolute;bottom:-16px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 4px 16px rgba(26,111,212,.3);}
+.sfcard-body{padding:30px 22px 22px;}
+.sfcard-body h3{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:10px;}
+.sfcard-body p{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:16px;}
+.sfcard-body ul{list-style:none;margin-bottom:20px;}
+.sfcard-body ul li{font-size:13px;color:var(--text);padding:5px 0;display:flex;align-items:center;gap:8px;}
+.sfcard-body ul li::before{content:'✓';color:var(--teal);font-weight:700;font-size:13px;}
+
+/* ══════════════════════════════
+   ABOUT PAGE
+══════════════════════════════ */
+.about-page{background:var(--white);}
+.about-page-story{padding:72px 6%;}
+.apg{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.apg-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;}
+.apg-img img{width:100%;height:100%;object-fit:cover;}
+.apg-right p{font-size:14.5px;color:var(--muted);line-height:1.85;margin-bottom:16px;}
+.team-sec{padding:0 6% 80px;background:var(--white);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
+.tcard{background:var(--light);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:transform .25s;}
+.tcard:hover{transform:translateY(-4px);}
+.tcard-img{aspect-ratio:3/4;overflow:hidden;}
+.tcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.tcard:hover .tcard-img img{transform:scale(1.04);}
+.tcard-body{padding:18px 20px;}
+.tcard-body h3{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--dark);}
+.tcard-body .role{font-size:13px;color:var(--teal);font-weight:600;margin:4px 0 10px;}
+.tcard-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+.stats-sec{background:linear-gradient(135deg,var(--blue),var(--blue3));padding:64px 6%;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.stat{text-align:center;}
+.stat h2{font-family:'Poppins',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;color:#fff;}
+.stat p{font-size:13px;color:rgba(255,255,255,.75);margin-top:5px;font-weight:500;}
+
+/* ══════════════════════════════
+   PATIENT INFO PAGE
+══════════════════════════════ */
+.patient-page{background:var(--light);padding:64px 6% 80px;}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px;}
+.icard{background:var(--white);border-radius:16px;padding:28px;border:1px solid var(--border);transition:box-shadow .25s;}
+.icard:hover{box-shadow:0 8px 32px rgba(26,111,212,.1);}
+.icard-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.icard-icon{width:50px;height:50px;min-width:50px;border-radius:12px;background:var(--light2);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.icard-head h3{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--dark);}
+.icard p{font-size:14px;color:var(--muted);line-height:1.75;}
+.icard ul{list-style:none;margin-top:12px;}
+.icard ul li{font-size:13.5px;color:var(--text);padding:6px 0;display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--border);}
+.icard ul li:last-child{border-bottom:none;}
+.icard ul li::before{content:'•';color:var(--blue);font-weight:700;margin-top:1px;}
+.insurance-sec{margin-top:48px;background:var(--white);border-radius:16px;padding:32px;border:1px solid var(--border);}
+.insurance-sec h2{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin-bottom:20px;}
+.insurance-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.ins-logo{background:var(--light);border:1px solid var(--border);border-radius:10px;padding:16px 10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);text-align:center;}
+
+/* ══════════════════════════════
+   SMILE GALLERY PAGE
+══════════════════════════════ */
+.gallery-page{background:var(--light);padding:64px 6% 80px;}
+.gallery-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.gfbtn{padding:9px 20px;border-radius:20px;border:1.5px solid var(--border2);background:#fff;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);transition:all .2s;}
+.gfbtn:hover,.gfbtn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gallery-masonry{columns:4;column-gap:14px;}
+.gitem{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;}
+.gitem img{width:100%;display:block;transition:transform .4s;}
+.gitem:hover img{transform:scale(1.04);}
+.glabel{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,27,46,.82));color:#fff;padding:24px 14px 12px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;}
+.gitem:hover .glabel{opacity:1;}
+/* before/after */
+.ba-sec{margin-top:56px;}
+.ba-sec h2{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--dark);margin-bottom:28px;}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ba-card{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.ba-imgs{display:grid;grid-template-columns:1fr 1fr;}
+.ba-imgs img{width:100%;aspect-ratio:1;object-fit:cover;}
+.ba-label{display:grid;grid-template-columns:1fr 1fr;}
+.ba-label span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;text-align:center;}
+.ba-label .before{background:#f0f4f8;color:var(--muted);}
+.ba-label .after{background:var(--blue);color:#fff;}
+.ba-card p{padding:14px;font-size:13px;color:var(--muted);}
+
+/* ══════════════════════════════
+   CONTACT PAGE
+══════════════════════════════ */
+.contact-page{background:var(--light);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;min-height:calc(100vh - 380px);}
+.contact-left{padding:64px 5%;background:linear-gradient(160deg,#0d2144,#1a4a8a);}
+.contact-left .eyebrow{color:var(--teal);}
+.contact-left h2{font-family:'Poppins',sans-serif;font-size:30px;font-weight:800;color:#fff;margin-bottom:32px;}
+.citem{display:flex;gap:14px;margin-bottom:22px;}
+.citem-icon{width:42px;height:42px;min-width:42px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.citem-text h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px;}
+.citem-text p{font-size:13px;color:#8aa8c8;line-height:1.6;}
+.contact-map{margin-top:30px;border-radius:14px;overflow:hidden;height:200px;}
+.contact-map iframe{width:100%;height:100%;border:none;}
+.contact-right{padding:64px 5%;background:var(--white);}
+.contact-right h2{font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;color:var(--dark);margin-bottom:8px;}
+.contact-right p.csub{font-size:14px;color:var(--muted);margin-bottom:28px;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.cfg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.cfg label{font-size:13px;font-weight:600;color:var(--dark);}
+.cfg input,.cfg textarea,.cfg select{padding:12px 14px;border:1.5px solid var(--border2);border-radius:8px;font-size:13.5px;font-family:'Inter',sans-serif;background:var(--light);color:var(--text);outline:none;transition:border .2s;}
+.cfg input:focus,.cfg textarea:focus,.cfg select:focus{border-color:var(--blue);}
+.cfg textarea{resize:vertical;min-height:110px;}
+.cfg select option{background:#fff;}
+.form-success{display:none;background:rgba(23,184,166,.1);border:1px solid rgba(23,184,166,.3);border-radius:8px;padding:14px;color:#0d9488;font-size:14px;font-weight:500;margin-top:14px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:18px;padding:40px;width:100%;max-width:560px;border:1px solid var(--border);position:relative;box-shadow:0 20px 60px rgba(26,111,212,.2);}
+.modal h2{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--dark);margin-bottom:5px;}
+.modal p.msub{font-size:14px;color:var(--muted);margin-bottom:26px;}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;transition:color .2s;}
+.modal-close:hover{color:var(--dark);}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.mfg{display:flex;flex-direction:column;gap:6px;}
+.mfg label{font-size:13px;font-weight:600;color:var(--dark);}
+.mfg input,.mfg select{padding:12px 14px;border:1.5px solid var(--border2);border-radius:8px;font-size:13.5px;font-family:'Inter',sans-serif;background:var(--light);color:var(--text);outline:none;transition:border .2s;}
+.mfg input:focus,.mfg select:focus{border-color:var(--blue);}
+.modal-success{display:none;margin-top:14px;background:rgba(23,184,166,.1);border:1px solid rgba(23,184,166,.3);border-radius:8px;padding:14px;color:#0d9488;font-size:14px;font-weight:500;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .services-grid{grid-template-columns:repeat(3,1fr);}
+  .appt-grid{grid-template-columns:1fr 1.4fr;}
+  .appt-right{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hero-feats{grid-template-columns:1fr 1fr;}
+  .hero-contact-card{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-left{aspect-ratio:16/9;}
+  .about-stats{justify-content:center;}
+  .services-grid,.services-full-grid{grid-template-columns:repeat(2,1fr);}
+  .appt-grid{grid-template-columns:1fr;}
+  .appt-left{padding:36px;}
+  .appt-form-row,.appt-form-row2{grid-template-columns:1fr 1fr;}
+  .apg{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .insurance-logos{grid-template-columns:repeat(3,1fr);}
+  .gallery-masonry{columns:2;}
+  .ba-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .cf-row{grid-template-columns:1fr;}
+  .modal-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .services-grid,.services-full-grid{grid-template-columns:1fr;}
+  .hero-feats{grid-template-columns:1fr 1fr;}
+  .appt-form-row,.appt-form-row2{grid-template-columns:1fr;}
+  .ba-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-icon">🦷</div>
+    <div class="logo-text">
+      <div class="lt1">West Carteret</div>
+      <div class="lt2">DENTAL</div>
+      <div class="lt3">Family Dentistry</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('patient')" id="nav-patient">Patient Info</a></li>
+    <li><a onclick="showPage('gallery')" id="nav-gallery">Smile Gallery</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="openModal()">📅 Book Appointment</button>
+    <div class="nav-call" onclick="showPage('contact')">📞</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-img">
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=90" alt="Dental care"/>
+    </div>
+    <div class="hero-content">
+      <div class="hero-pill">CARING FOR YOUR</div>
+      <h1 class="hero-h1">SMILE &<br><span>CONFIDENCE</span></h1>
+      <p class="hero-sub">At West Carteret Dental, we provide gentle, high-quality dental care for you and your family.</p>
+      <div class="hero-btns">
+        <button class="btn-blue" onclick="openModal()">Book Appointment 📅</button>
+        <button class="btn-outline-blue" onclick="showPage('contact')">Call Us Now 📞</button>
+      </div>
+      <div class="hero-feats">
+        <div class="hfeat"><div class="hfeat-icon">🦷</div><div class="hfeat-label">Family Dentistry for All Ages</div></div>
+        <div class="hfeat"><div class="hfeat-icon">🔬</div><div class="hfeat-label">Advanced Technology</div></div>
+        <div class="hfeat"><div class="hfeat-icon">🛋️</div><div class="hfeat-label">Comfortable Environment</div></div>
+        <div class="hfeat"><div class="hfeat-icon">😊</div><div class="hfeat-label">Your Smile, Our Priority</div></div>
+      </div>
+    </div>
+    <div class="hero-contact-card">
+      <div class="hcc-row">
+        <div class="hcc-icon">📞</div>
+        <div class="hcc-text"><span>Call Us</span><strong>(+1) 732 541-1221</strong></div>
+      </div>
+      <div class="hcc-row">
+        <div class="hcc-icon">✉️</div>
+        <div class="hcc-text"><span>Email Us</span><strong>info@westcarteretdental.com</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-sec">
+    <div class="services-head">
+      <div>
+        <div class="eyebrow">OUR SERVICES</div>
+        <h2 class="section-title">Complete Dental Care<br>for Your Whole Family</h2>
+      </div>
+      <button class="btn-outline-blue" onclick="showPage('services')">View All Services →</button>
+    </div>
+    <div class="services-grid">
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=400&q=80" alt="General Dentistry"/>
+          <div class="scard-icon">🦷</div>
+        </div>
+        <div class="scard-body"><h3>General Dentistry</h3><p>Checkups, cleanings, and preventive care to keep your smile healthy.</p></div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&q=80" alt="Cosmetic Dentistry"/>
+          <div class="scard-icon">✨</div>
+        </div>
+        <div class="scard-body"><h3>Cosmetic Dentistry</h3><p>Enhancing your smile with whitening, veneers, and more.</p></div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=80" alt="Pediatric Dentistry"/>
+          <div class="scard-icon">👶</div>
+        </div>
+        <div class="scard-body"><h3>Pediatric Dentistry</h3><p>Gentle and friendly care for your little ones.</p></div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=80" alt="Dental Implants"/>
+          <div class="scard-icon">🔩</div>
+        </div>
+        <div class="scard-body"><h3>Dental Implants</h3><p>Permanent solutions for missing teeth that look and feel natural.</p></div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Orthodontics"/>
+          <div class="scard-icon">😁</div>
+        </div>
+        <div class="scard-body"><h3>Orthodontics</h3><p>Straighten your teeth with braces or clear aligners.</p></div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=400&q=80" alt="Emergency Care"/>
+          <div class="scard-icon">🚨</div>
+        </div>
+        <div class="scard-body"><h3>Emergency Care</h3><p>We're here when you need us the most.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section class="about-sec">
+    <div class="about-grid">
+      <div class="about-left">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=85" alt="West Carteret Dental"/>
+      </div>
+      <div class="about-mid">
+        <div class="eyebrow">ABOUT US</div>
+        <h2 class="section-title">Committed to Your Smile, Dedicated to Your Care</h2>
+        <div class="about-line"></div>
+        <p>At West Carteret Dental, we believe that a healthy smile leads to a happier life. Our experienced team is dedicated to providing compassionate, personalized care in a comfortable environment.</p>
+        <div class="about-stats">
+          <div class="astat"><h3>10+</h3><p>Years of Experience</p></div>
+          <div class="astat"><h3>1000+</h3><p>Happy Patients</p></div>
+          <div class="astat"><h3>5★</h3><p>Patient Rating</p></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <h3>Why Choose Us?</h3>
+        <div class="why-item"><div class="why-check">✓</div><p>Experienced & Caring Team</p></div>
+        <div class="why-item"><div class="why-check">✓</div><p>State-of-the-Art Technology</p></div>
+        <div class="why-item"><div class="why-check">✓</div><p>Affordable & Transparent Pricing</p></div>
+        <div class="why-item"><div class="why-check">✓</div><p>Comfortable & Relaxing Environment</p></div>
+        <div style="margin-top:24px;">
+          <button class="btn-outline-light" onclick="showPage('about')">Learn More About Us →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT SECTION -->
+  <section class="appt-sec">
+    <div class="appt-grid">
+      <div class="appt-left">
+        <div class="eyebrow">YOUR DENTAL HEALTH</div>
+        <h2><em>Is Our Priority</em> ♡</h2>
+        <p>Book your appointment today and take the first step towards a healthier, brighter smile!</p>
+        <div class="appt-fam-img">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Happy family"/>
+        </div>
+      </div>
+      <div class="appt-mid">
+        <h3>Book an Appointment</h3>
+        <div class="appt-form-row">
+          <div class="fg"><input type="text" placeholder="Your Name 👤"/></div>
+          <div class="fg"><input type="tel" placeholder="Phone Number 📞"/></div>
+          <div class="fg"><input type="email" placeholder="Email Address ✉️"/></div>
+        </div>
+        <div class="appt-form-row2">
+          <div class="fg">
+            <select>
+              <option value="">Select Service ▾</option>
+              <option>General Dentistry</option>
+              <option>Cosmetic Dentistry</option>
+              <option>Pediatric Dentistry</option>
+              <option>Dental Implants</option>
+              <option>Orthodontics</option>
+              <option>Emergency Care</option>
+            </select>
+          </div>
+          <div class="fg"><input type="date" placeholder="Preferred Date 📅"/></div>
+          <div class="fg"><input type="time" placeholder="Preferred Time ⏰"/></div>
+        </div>
+        <button class="btn-blue" style="width:100%;justify-content:center;padding:14px;font-size:15px;" onclick="submitHome()">Book Now →</button>
+        <div id="homeSuccess" class="form-success">✅ Appointment request received! We'll call you within 2 hours to confirm.</div>
+      </div>
+      <div class="appt-right">
+        <div class="appt-tooth">
+          <div style="font-size:120px;filter:drop-shadow(0 8px 24px rgba(26,111,212,.2));">🦷</div>
+          <div style="margin-top:16px;background:var(--blue);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;">Same Day Appointments Available!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ══════════════════════════════
+     SERVICES PAGE
+══════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=1600&q=80')"></div>
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">OUR SERVICES</div>
+      <h1>Complete Dental Care</h1>
+      <p>From routine checkups to advanced cosmetic treatments — we've got you covered.</p>
+    </div>
+  </div>
+  <div class="services-page">
+    <div class="eyebrow">WHAT WE OFFER</div>
+    <h2 class="section-title" style="margin-bottom:36px">Every Smile Deserves the Best Care</h2>
+    <div class="services-full-grid">
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=600&q=80" alt="General Dentistry"/><div class="sfcard-icon-wrap">🦷</div></div>
+        <div class="sfcard-body"><h3>General Dentistry</h3><p>Comprehensive preventive and restorative care to maintain your oral health at its best for a lifetime.</p><ul><li>Routine Checkups & Cleanings</li><li>Cavity Fillings</li><li>Gum Disease Treatment</li><li>Oral Cancer Screening</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80" alt="Cosmetic Dentistry"/><div class="sfcard-icon-wrap">✨</div></div>
+        <div class="sfcard-body"><h3>Cosmetic Dentistry</h3><p>Transform your smile with our cutting-edge cosmetic treatments designed to enhance your confidence and appearance.</p><ul><li>Teeth Whitening</li><li>Porcelain Veneers</li><li>Smile Makeovers</li><li>Tooth Bonding</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt="Pediatric Dentistry"/><div class="sfcard-icon-wrap">👶</div></div>
+        <div class="sfcard-body"><h3>Pediatric Dentistry</h3><p>Gentle, fun and child-friendly dental care that makes every visit a positive experience for your little ones.</p><ul><li>Baby Teeth Care</li><li>Sealants & Fluoride</li><li>Early Orthodontic Assessment</li><li>Anxiety-Free Environment</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Dental Implants"/><div class="sfcard-icon-wrap">🔩</div></div>
+        <div class="sfcard-body"><h3>Dental Implants</h3><p>Permanent, natural-looking tooth replacements that restore your smile and improve your quality of life.</p><ul><li>Single Tooth Implants</li><li>Full Arch Restoration</li><li>Implant-Supported Dentures</li><li>Bone Grafting</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Orthodontics"/><div class="sfcard-icon-wrap">😁</div></div>
+        <div class="sfcard-body"><h3>Orthodontics</h3><p>Straighten misaligned teeth and correct bite issues with our modern orthodontic solutions for all ages.</p><ul><li>Traditional Metal Braces</li><li>Clear Aligners (Invisalign)</li><li>Ceramic Braces</li><li>Retainers</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+      <div class="sfcard">
+        <div class="sfcard-img"><img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=600&q=80" alt="Emergency Care"/><div class="sfcard-icon-wrap">🚨</div></div>
+        <div class="sfcard-body"><h3>Emergency Care</h3><p>Dental emergencies don't wait for business hours. We offer same-day emergency appointments for urgent dental needs.</p><ul><li>Toothache Relief</li><li>Broken or Chipped Teeth</li><li>Lost Fillings or Crowns</li><li>Dental Trauma</li></ul><button class="btn-blue" onclick="openModal()">Book Appointment</button></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /services -->
+
+
+<!-- ══════════════════════════════
+     ABOUT PAGE
+══════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80')"></div>
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">ABOUT US</div>
+      <h1>Your Trusted Dental Family</h1>
+      <p>Committed to healthy smiles since over a decade.</p>
+    </div>
+  </div>
+  <div class="about-page">
+    <section class="about-page-story">
+      <div class="apg">
+        <div class="apg-img"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=85" alt="Our clinic"/></div>
+        <div>
+          <div class="eyebrow">OUR STORY</div>
+          <h2 class="section-title" style="margin-bottom:20px">A Decade of Healthy Smiles</h2>
+          <p>West Carteret Dental was founded with one simple mission: to provide every patient — from toddlers to grandparents — with the highest quality dental care in a warm, welcoming environment.</p>
+          <p>For over 10 years, our team of experienced dental professionals has been serving the families of Morehead City and the surrounding communities. We combine the latest dental technology with a genuine, compassionate approach to care.</p>
+          <p>We believe that visiting the dentist should never feel intimidating. That's why we've designed every aspect of our practice — from our soothing office interiors to our transparent pricing — to put you at ease from the moment you walk in.</p>
+          <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;">
+            <button class="btn-blue" onclick="openModal()">Book an Appointment</button>
+            <button class="btn-outline-blue" onclick="showPage('contact')">Contact Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="stats-sec">
+      <div class="stats-grid">
+        <div class="stat"><h2>10+</h2><p>Years of Experience</p></div>
+        <div class="stat"><h2>1000+</h2><p>Happy Patients</p></div>
+        <div class="stat"><h2>6</h2><p>Dental Specialists</p></div>
+        <div class="stat"><h2>5★</h2><p>Average Rating</p></div>
+      </div>
+    </section>
+    <section class="team-sec">
+      <div class="eyebrow">MEET THE TEAM</div>
+      <h2 class="section-title">The Faces Behind Your Smile</h2>
+      <div class="team-grid">
+        <div class="tcard">
+          <div class="tcard-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="Dr. Michael Carter"/></div>
+          <div class="tcard-body"><h3>Dr. Michael Carter</h3><div class="role">Lead Dentist & Founder</div><p>15+ years of experience in general and cosmetic dentistry. Known for his gentle approach and outstanding patient care.</p></div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-img"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Sarah Williams"/></div>
+          <div class="tcard-body"><h3>Dr. Sarah Williams</h3><div class="role">Cosmetic & Orthodontic Specialist</div><p>Expert in smile makeovers, veneers and Invisalign treatments. Passionate about transforming patients' confidence.</p></div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-img"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&q=80" alt="Dr. James Lee"/></div>
+          <div class="tcard-body"><h3>Dr. James Lee</h3><div class="role">Pediatric Dentistry Specialist</div><p>Loves working with children and creating positive, anxiety-free dental experiences for patients of all ages.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div><!-- /about -->
+
+
+<!-- ══════════════════════════════
+     PATIENT INFO PAGE
+══════════════════════════════ -->
+<div class="page" id="page-patient">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=80')"></div>
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">PATIENT INFO</div>
+      <h1>Everything You Need to Know</h1>
+      <p>First visit? We've made it easy for you.</p>
+    </div>
+  </div>
+  <div class="patient-page">
+    <div class="eyebrow">PATIENT RESOURCES</div>
+    <h2 class="section-title" style="margin-bottom:32px">Your Visit at West Carteret Dental</h2>
+    <div class="info-grid">
+      <div class="icard">
+        <div class="icard-head"><div class="icard-icon">📋</div><h3>New Patient Information</h3></div>
+        <p>Welcome to our practice! Here's what to expect on your first visit to West Carteret Dental.</p>
+        <ul>
+          <li>Arrive 15 minutes early to complete paperwork</li>
+          <li>Bring a valid photo ID and insurance card</li>
+          <li>Bring a list of current medications</li>
+          <li>Share any dental anxiety concerns with our staff</li>
+          <li>Your first visit includes a full comprehensive exam</li>
+        </ul>
+      </div>
+      <div class="icard">
+        <div class="icard-head"><div class="icard-icon">📅</div><h3>Office Hours & Appointments</h3></div>
+        <p>We offer flexible scheduling to fit your busy lifestyle.</p>
+        <ul>
+          <li>Monday – Friday: 9:00 AM – 5:00 PM</li>
+          <li>Saturday & Sunday: Closed</li>
+          <li>Emergency appointments available same day</li>
+          <li>Book online or call (+1) 732 541-1221</li>
+          <li>24-hour cancellation policy applies</li>
+        </ul>
+      </div>
+      <div class="icard">
+        <div class="icard-head"><div class="icard-icon">💳</div><h3>Payment & Financing</h3></div>
+        <p>We believe quality dental care should be accessible to everyone.</p>
+        <ul>
+          <li>We accept most major insurance plans</li>
+          <li>Cash, credit/debit cards accepted</li>
+          <li>CareCredit financing available</li>
+          <li>In-house savings plan for uninsured patients</li>
+          <li>Free insurance verification before your visit</li>
+        </ul>
+      </div>
+      <div class="icard">
+        <div class="icard-head"><div class="icard-icon">🛡️</div><h3>Our Safety Standards</h3></div>
+        <p>Your health and safety are our top priority at every visit.</p>
+        <ul>
+          <li>Sterilized instruments for every patient</li>
+          <li>Hospital-grade disinfection protocols</li>
+          <li>HEPA air filtration throughout the office</li>
+          <li>PPE used by all clinical staff</li>
+          <li>Digital X-rays with 90% less radiation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="insurance-sec">
+      <h2>Insurance We Accept</h2>
+      <div class="insurance-logos">
+        <div class="ins-logo">Delta Dental</div>
+        <div class="ins-logo">Cigna Dental</div>
+        <div class="ins-logo">MetLife Dental</div>
+        <div class="ins-logo">Aetna</div>
+        <div class="ins-logo">Blue Cross Blue Shield</div>
+        <div class="ins-logo">United HealthCare</div>
+        <div class="ins-logo">Humana</div>
+        <div class="ins-logo">Guardian</div>
+        <div class="ins-logo">Principal</div>
+        <div class="ins-logo">Sun Life</div>
+        <div class="ins-logo">Assurant</div>
+        <div class="ins-logo">+ More</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /patient -->
+
+
+<!-- ══════════════════════════════
+     SMILE GALLERY PAGE
+══════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1600&q=80')"></div>
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">SMILE GALLERY</div>
+      <h1>Real Smiles, Real Results</h1>
+      <p>Browse through our gallery of successful treatments and happy patients.</p>
+    </div>
+  </div>
+  <div class="gallery-page">
+    <div class="gallery-filter">
+      <button class="gfbtn active">All</button>
+      <button class="gfbtn">General</button>
+      <button class="gfbtn">Cosmetic</button>
+      <button class="gfbtn">Orthodontics</button>
+      <button class="gfbtn">Our Clinic</button>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt=""/><div class="glabel">Dental Treatment</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80" alt=""/><div class="glabel">Cosmetic Dentistry</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=600&q=80" alt=""/><div class="glabel">General Checkup</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80" alt=""/><div class="glabel">Our Clinic</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt=""/><div class="glabel">Pediatric Care</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt=""/><div class="glabel">Orthodontics</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt=""/><div class="glabel">Happy Patient</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt=""/><div class="glabel">Dental Team</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=600&q=80" alt=""/><div class="glabel">Modern Equipment</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt=""/><div class="glabel">Dental Procedure</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&q=80" alt=""/><div class="glabel">Consultation</div></div>
+      <div class="gitem"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80" alt=""/><div class="glabel">Smile Transformation</div></div>
+    </div>
+    <!-- Before & After -->
+    <div class="ba-sec">
+      <h2>Before & After Results</h2>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffedbe47425?w=300&q=80" alt="Before"/>
+            <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=300&q=80" alt="After"/>
+          </div>
+          <div class="ba-label"><span class="before">BEFORE</span><span class="after">AFTER</span></div>
+          <p>Teeth Whitening Treatment — 3 shades brighter in just one session.</p>
+        </div>
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=300&q=80" alt="Before"/>
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&q=80" alt="After"/>
+          </div>
+          <div class="ba-label"><span class="before">BEFORE</span><span class="after">AFTER</span></div>
+          <p>Orthodontic Treatment — perfectly aligned smile after 12 months.</p>
+        </div>
+        <div class="ba-card">
+          <div class="ba-imgs">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=300&q=80" alt="Before"/>
+            <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=300&q=80" alt="After"/>
+          </div>
+          <div class="ba-label"><span class="before">BEFORE</span><span class="after">AFTER</span></div>
+          <p>Porcelain Veneers — complete smile makeover with natural-looking results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /gallery -->
+
+
+<!-- ══════════════════════════════
+     CONTACT PAGE
+══════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80')"></div>
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">CONTACT US</div>
+      <h1>Get In Touch With Us</h1>
+      <p>We're here to answer your questions and schedule your visit.</p>
+    </div>
+  </div>
+  <div class="contact-page">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="eyebrow">FIND US</div>
+        <h2>Visit Our Office</h2>
+        <div class="citem"><div class="citem-icon">📍</div><div class="citem-text"><h4>Address</h4><p>4032 Arendell St, Ste 5,<br>Morehead City, NC 28557</p></div></div>
+        <div class="citem"><div class="citem-icon">📞</div><div class="citem-text"><h4>Phone</h4><p>+1 732 541-1221</p></div></div>
+        <div class="citem"><div class="citem-icon">✉️</div><div class="citem-text"><h4>Email</h4><p>info@westcarteretdental.com</p></div></div>
+        <div class="citem"><div class="citem-icon">🕐</div><div class="citem-text"><h4>Office Hours</h4><p>Mon – Fri: 9:00 AM – 5:00 PM<br>Sat – Sun: Closed</p></div></div>
+        <div class="citem"><div class="citem-icon">🚨</div><div class="citem-text"><h4>Dental Emergencies</h4><p>Same-day appointments available.<br>Call us immediately!</p></div></div>
+        <div class="contact-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3269!2d-76.7213!3d34.7234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89a8a8!2sMorehead+City+NC!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h2>Send Us a Message</h2>
+        <p class="csub">Fill out the form below and we'll get back to you within 24 hours.</p>
+        <div class="cf-row">
+          <div class="cfg"><label>Full Name</label><input type="text" placeholder="John Smith"/></div>
+          <div class="cfg"><label>Phone Number</label><input type="tel" placeholder="+1 (732) 000-0000"/></div>
+        </div>
+        <div class="cfg"><label>Email Address</label><input type="email" placeholder="john@email.com"/></div>
+        <div class="cfg">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>General Dentistry</option>
+            <option>Cosmetic Dentistry</option>
+            <option>Pediatric Dentistry</option>
+            <option>Dental Implants</option>
+            <option>Orthodontics</option>
+            <option>Emergency Care</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cfg"><label>Message</label><textarea placeholder="Tell us how we can help you..."></textarea></div>
+        <button class="btn-blue" style="width:100%;padding:14px;font-size:15px;justify-content:center;" onclick="submitContact()">Send Message →</button>
+        <div class="form-success" id="contactSuccess">✅ Message sent! Our team will contact you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="fbrand">
+      <div class="fbrand-logo">
+        <div class="fbrand-icon">🦷</div>
+        <div class="fbrand-text">
+          <div class="fb1">West Carteret</div>
+          <div class="fb2">DENTAL</div>
+          <div class="fb3">Family Dentistry</div>
+        </div>
+      </div>
+      <p>Your dental health is our priority. We provide quality care for you and your family with compassion and the latest technology.</p>
+      <div class="fsoc-row">
+        <a class="fsoc" href="#">👍</a>
+        <a class="fsoc" href="#">📸</a>
+        <a class="fsoc" href="#">🔍</a>
+        <a class="fsoc" href="#">⭐</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('patient')">Patient Info</a></li>
+        <li><a onclick="showPage('gallery')">Smile Gallery</a></li>
+        <li><a onclick="showPage('contact')">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a onclick="showPage('services')">General Dentistry</a></li>
+        <li><a onclick="showPage('services')">Cosmetic Dentistry</a></li>
+        <li><a onclick="showPage('services')">Pediatric Dentistry</a></li>
+        <li><a onclick="showPage('services')">Dental Implants</a></li>
+        <li><a onclick="showPage('services')">Orthodontics</a></li>
+        <li><a onclick="showPage('services')">Emergency Care</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact Us</h4>
+      <div class="fci"><span class="fci-icon">📍</span><p>4032 Arendell St, Ste 5,<br>Morehead City, NC 28557</p></div>
+      <div class="fci"><span class="fci-icon">📞</span><p>+1 732 541-1221</p></div>
+      <div class="fci"><span class="fci-icon">✉️</span><p>info@westcarteretdental.com</p></div>
+      <div class="fci"><span class="fci-icon">🕐</span><p>Mon – Fri: 9:00 AM – 5:00 PM<br>Sat – Sun: Closed</p></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <script>document.write(new Date().getFullYear())</script> West Carteret Dental. All Rights Reserved.</span>
+    <span>Made with ❤️ love by Saher | StormSofts — Designed with 🦷 for healthy smiles.</span>
+  </div>
+</footer>
+
+<!-- ══ APPOINTMENT MODAL ══ -->
+<div class="modal-overlay" id="apptModal" onclick="closeModalOut(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="eyebrow">📅 BOOK APPOINTMENT</div>
+    <h2>Schedule Your Visit</h2>
+    <p class="msub">Fill in your details and we'll confirm your appointment within 2 hours.</p>
+    <div class="modal-row">
+      <div class="mfg"><label>Full Name</label><input type="text" placeholder="John Smith"/></div>
+      <div class="mfg"><label>Phone Number</label><input type="tel" placeholder="+1 (732) 000-0000"/></div>
+    </div>
+    <div class="mfg" style="margin-bottom:14px;"><label>Email Address</label><input type="email" placeholder="john@email.com"/></div>
+    <div class="modal-row" style="margin-bottom:14px;">
+      <div class="mfg"><label>Service</label>
+        <select>
+          <option value="">Select service...</option>
+          <option>General Dentistry</option>
+          <option>Cosmetic Dentistry</option>
+          <option>Pediatric Dentistry</option>
+          <option>Dental Implants</option>
+          <option>Orthodontics</option>
+          <option>Emergency Care</option>
+        </select>
+      </div>
+      <div class="mfg"><label>Preferred Date</label><input type="date"/></div>
+    </div>
+    <div class="mfg" style="margin-bottom:22px;"><label>Preferred Time</label>
+      <select>
+        <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+        <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+        <option>3:00 PM</option><option>4:00 PM</option>
+      </select>
+    </div>
+    <button class="btn-blue" style="width:100%;padding:13px;font-size:15px;justify-content:center;" onclick="submitModal()">Confirm Appointment →</button>
+    <div class="modal-success" id="modalSuccess">✅ Appointment scheduled! We'll call you within 2 hours to confirm your visit.</div>
+  </div>
+</div>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+name);
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(){
+  document.getElementById('apptModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('apptModal').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('modalSuccess').style.display='none';
+}
+function closeModalOut(e){
+  if(e.target===document.getElementById('apptModal'))closeModal();
+}
+function submitModal(){
+  document.getElementById('modalSuccess').style.display='block';
+  setTimeout(closeModal,3000);
+}
+function submitHome(){
+  const el=document.getElementById('homeSuccess');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',5000);
+}
+function submitContact(){
+  const el=document.getElementById('contactSuccess');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',5000);
+}
+</script>
+</body>
+</html>
